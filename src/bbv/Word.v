@@ -386,19 +386,19 @@ Qed.
 
 Definition wlshift (sz : nat) (w : word sz) (n : nat) : word sz.
   refine (split1 sz n _).
-  rewrite Nat.add_comm.
+  refine (eq_rec_r _ _ (Nat.add_comm _ _)).
   exact (combine (wzero n) w).
 Defined.
 
 Definition wrshift (sz : nat) (w : word sz) (n : nat) : word sz.
   refine (split2 n sz _).
-  rewrite Nat.add_comm.
+  refine (eq_rec_r _ _ (Nat.add_comm _ _)).
   exact (combine w (wzero n)).
 Defined.
 
 Definition wrshifta (sz : nat) (w : word sz) (n : nat) : word sz.
   refine (split2 n sz _).
-  rewrite Nat.add_comm.
+  refine (eq_rec_r _ _ (Nat.add_comm _ _)).
   exact (sext w _).
 Defined.
 
